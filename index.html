@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michel Avila · Desarrolladora de software</title>
+  <meta name="description" content="Portafolio de Andrea Michel Avila, desarrolladora de software en Bogotá: proyectos web, backend y datos.">
+  <meta name="author" content="Andrea Michel Avila">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Bootstrap 5 (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Tipografía Inter (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Estilos propios -->
+  <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><span class="brand-mark">MA</span>Michel Avila</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav mx-auto my-3 my-lg-0">
+<li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Inicio</a></li>
+<li class="nav-item"><a class="nav-link" href="sobre-mi.html">Sobre mí</a></li>
+<li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
+<li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+<li class="nav-item"><a class="nav-link" href="proceso.html">Proceso</a></li>
+<li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          </ul>
+          <a class="btn btn-primary btn-sm px-3" href="contacto.html">Hablemos</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+    <section class="section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="eyebrow">Desarrolladora de software · Bogotá</p>
+            <h1 class="mb-4">Hola, soy Michel.<br>Construyo software claro y útil.</h1>
+            <p class="lead mb-4">Desarrollo aplicaciones web y servicios backend pensados para las personas que los usan todos los días: fáciles de entender, rápidos y bien organizados por dentro.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-primary btn-lg" href="proyectos.html">Ver proyectos →</a>
+              <a class="btn btn-outline-dark btn-lg" href="contacto.html">Contáctame</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="code-window" aria-hidden="true">
+              <div class="bar"><i></i><i></i><i></i><span>michel.py</span></div>
+<pre><span class="tok-c"># Cómo trabajo</span>
+<span class="tok-k">class</span> <span class="tok-f">Desarrolladora</span>:
+    nombre = <span class="tok-s">"Michel Avila"</span>
+    ciudad = <span class="tok-s">"Bogotá"</span>
+    stack  = [<span class="tok-s">"Python"</span>, <span class="tok-s">"Django"</span>,
+              <span class="tok-s">"JavaScript"</span>, <span class="tok-s">"SQL"</span>]
+
+    <span class="tok-k">def</span> <span class="tok-f">resolver</span>(self, problema):
+        entender(problema)
+        disenar(<span class="tok-s">"simple primero"</span>)
+        <span class="tok-k">return</span> <span class="tok-s">"software claro y útil"</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+          <div><p class="eyebrow">Trabajo</p><h2 class="mb-0">Proyectos destacados</h2></div>
+          <a class="fw-semibold" href="proyectos.html">Ver todos →</a>
+        </div>
+        <div class="row g-4" id="destacados"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+          <div><p class="eyebrow">Servicios</p><h2 class="mb-0">Lo que hago</h2></div>
+          <a class="fw-semibold" href="servicios.html">Conocer servicios →</a>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4 reveal"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h3>Desarrollo web</h3><p class="text-secondary">Sitios y aplicaciones adaptables a cualquier pantalla, con interfaces claras y código ordenado.</p></div>
+          <div class="col-md-4 reveal"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>Backend y bases de datos</h3><p class="text-secondary">APIs, lógica de negocio y bases de datos relacionales bien diseñadas con Python, Django y PostgreSQL.</p></div>
+          <div class="col-md-4 reveal"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>Mantenimiento y mejoras</h3><p class="text-secondary">Corrección de errores, nuevas funciones y optimización de sistemas que ya están en uso.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5">
+            <p class="eyebrow">Detrás de este sitio</p>
+            <h2>Del wireframe al código</h2>
+            <p class="text-secondary">Este portafolio pasó por un briefing, un inventario de contenidos y un wireframe en Figma antes de programarse con HTML, CSS, JavaScript y Bootstrap. En el video cuento cómo lo construí.</p>
+            <a class="btn btn-outline-dark" href="proceso.html">Ver el proceso y el video →</a>
+          </div>
+          <div class="col-lg-7"><div class="video-frame" id="video"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container pb-5 mb-4">
+      <div class="cta-band d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 reveal">
+        <div><h2 class="mb-1">¿Tienes un proyecto en mente?</h2><p class="text-secondary mb-0">Cuéntame la idea y te respondo en menos de 48 horas.</p></div>
+        <a class="btn btn-primary btn-lg" href="contacto.html">Escríbeme →</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <span>© <span data-anio>2026</span> Andrea Michel Avila · Bogotá, Colombia</span>
+      <nav class="d-flex gap-4"><a href="index.html">Inicio</a><a href="proyectos.html">Proyectos</a><a href="proceso.html">Proceso</a><a href="contacto.html">Contacto</a></nav>
+      <div class="social">
+        <a data-linkedin href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+        <a data-github href="#" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+        <a data-correo-link href="contacto.html" aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
