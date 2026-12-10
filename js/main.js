@@ -1,9 +1,4 @@
-/* =========================================================
-   Lógica del sitio: portadas, listados, detalle, video,
-   formulario y animaciones. No requiere librerías extra.
-   ========================================================= */
 
-/* ---------- Portadas ilustradas (SVG) según el tipo de proyecto ---------- */
 function portadaSVG(tipo) {
   const A = "#2f5bea", S = "#e8eefe", L = "#d0d7de", I = "#1f2328";
   const marco = (contenido) => `
