@@ -72,7 +72,23 @@ function tarjetaProyecto(p) {
 document.addEventListener("DOMContentLoaded", () => {
   /* Datos de contacto desde config.js */
   document.querySelectorAll("[data-correo]").forEach(el => { el.textContent = CONFIG.correo; if (el.tagName === "A") el.href = "mailto:" + CONFIG.correo; });
-  document.querySelectorAll("[data-correo-mail]").forEach(el => el.href = "mailto:" + CONFIG.correo);
+  document.querySelectorAll("[data-correo-mail], [data-correo-link]").forEach(el => el.href = "mailto:" + CONFIG.correo);
+  document.querySelectorAll("[data-version]").forEach(el => el.textContent = "v" + (CONFIG.version || "2.0"));
+
+  /* v2.0 — Modo oscuro (se recuerda la elección) */
+  document.querySelectorAll(".theme-toggle").forEach(btn => btn.addEventListener("click", () => {
+    const nuevo = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-bs-theme", nuevo);
+    btn.setAttribute("aria-pressed", nuevo === "dark");
+    try { localStorage.setItem("tema", nuevo); } catch (_) {}
+  }));
+
+  /* v2.0 — Botón volver arriba */
+  const arriba = document.querySelector(".to-top");
+  if (arriba) {
+    window.addEventListener("scroll", () => arriba.classList.toggle("show", window.scrollY > 600), { passive: true });
+    arriba.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
   document.querySelectorAll("[data-linkedin]").forEach(el => el.href = CONFIG.linkedin);
   document.querySelectorAll("[data-github]").forEach(el => el.href = CONFIG.github);
   document.querySelectorAll("[data-anio]").forEach(el => el.textContent = new Date().getFullYear());
@@ -85,23 +101,52 @@ document.addEventListener("DOMContentLoaded", () => {
   const listado = document.getElementById("listado");
   if (listado) {
     listado.innerHTML = PROYECTOS.map(tarjetaProyecto).join("");
+    const buscador = document.getElementById("buscar");
+    const vacio = document.getElementById("sin-resultados");
+    const contador = document.getElementById("contador");
+    let filtro = "todos";
+    const normalizar = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const aplicar = () => {
+      const q = normalizar(buscador ? buscador.value.trim() : "");
+      let visibles = 0;
+      listado.querySelectorAll("[data-categoria]").forEach((c, i) => {
+        const p = PROYECTOS[i];
+        const texto = normalizar([p.titulo, p.resumen, p.tecnologias.join(" ")].join(" "));
+        const ok = (filtro === "todos" || p.categoria === filtro) && (!q || texto.includes(q));
+        c.classList.toggle("d-none", !ok);
+        if (ok) { visibles++; c.classList.add("visible"); }
+      });
+      if (vacio) vacio.classList.toggle("d-none", visibles > 0);
+      if (contador) contador.textContent = visibles === 1 ? "1 proyecto" : visibles + " proyectos";
+    };
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("active"); btn.setAttribute("aria-pressed", "true");
-        const f = btn.dataset.filtro;
-        listado.querySelectorAll("[data-categoria]").forEach(c => {
-          c.classList.toggle("d-none", f !== "todos" && c.dataset.categoria !== f);
-        });
+        filtro = btn.dataset.filtro; aplicar();
       });
     });
+    if (buscador) buscador.addEventListener("input", aplicar);
+    document.getElementById("limpiar")?.addEventListener("click", () => {
+      if (buscador) buscador.value = "";
+      document.querySelector('.filter-btn[data-filtro="todos"]')?.click();
+    });
+    aplicar();
   }
 
   /* Detalle de proyecto (proyecto.html?id=...) */
   const detalle = document.getElementById("detalle");
-  if (detalle) {
+  if (detalle) (() => {
     const id = new URLSearchParams(location.search).get("id") || PROYECTOS[0].id;
-    const i = Math.max(0, PROYECTOS.findIndex(p => p.id === id));
+    const i = PROYECTOS.findIndex(p => p.id === id);
+    if (i === -1) {
+      document.title = "Proyecto no encontrado · Michel Avila";
+      detalle.innerHTML = `<section class="section text-center"><div class="container">
+        <p class="eyebrow">Error</p><h1 class="mb-3">No encontré ese proyecto</h1>
+        <p class="lead mx-auto mb-4" style="max-width:520px">Puede que el enlace esté mal escrito o que el proyecto ya no esté publicado.</p>
+        <a class="btn btn-primary" href="proyectos.html">Ver todos los proyectos</a></div></section>`;
+      return;
+    }
     const p = PROYECTOS[i];
     const ant = PROYECTOS[(i - 1 + PROYECTOS.length) % PROYECTOS.length];
     const sig = PROYECTOS[(i + 1) % PROYECTOS.length];
@@ -159,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <a class="fw-semibold" href="proyecto.html?id=${sig.id}">${sig.titulo} →</a>
         </nav>
       </div>`;
-  }
+  })();
 
   /* Video de la demostración */
   const video = document.getElementById("video");
@@ -175,6 +220,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* Formulario de contacto con validación de Bootstrap */
   const form = document.getElementById("form-contacto");
+  if (form && CONFIG.formularioActivo && CONFIG.correo) {
+    form.action = "https://formsubmit.co/" + CONFIG.correo;
+    form.method = "POST";
+    const siguiente = form.querySelector('input[name="_next"]');
+    if (siguiente) siguiente.value = new URL("gracias.html", location.href).href;
+  }
   if (form) {
     form.addEventListener("submit", (e) => {
       if (!form.checkValidity()) {
@@ -185,9 +236,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       // Si el formulario no tiene servicio de envío configurado (action vacío),
       // se guarda el nombre y se lleva a la página de confirmación.
-      if (!form.getAttribute("action")) {
+      try { sessionStorage.setItem("nombreContacto", form.nombre.value.trim()); } catch (_) {}
+      const boton = form.querySelector('button[type="submit"]');
+      if (boton) { boton.disabled = true; boton.textContent = "Enviando…"; }
+      if (!form.getAttribute("action") || location.protocol === "file:") {
+        // Sin servicio de envío (o abierto desde el computador): solo muestra la confirmación.
         e.preventDefault();
-        try { sessionStorage.setItem("nombreContacto", form.nombre.value.trim()); } catch (_) {}
         location.href = "gracias.html";
       }
     });
@@ -202,4 +256,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (en.isIntersecting) { en.target.classList.add("visible"); obs.unobserve(en.target); }
   }), { threshold: .12 }) : null;
   document.querySelectorAll(".reveal").forEach(el => obs ? obs.observe(el) : el.classList.add("visible"));
+});
+
+/* Si se vuelve atrás desde la confirmación, reactivar el botón de envío */
+window.addEventListener("pageshow", () => {
+  const b = document.querySelector('#form-contacto button[type="submit"]');
+  if (b) { b.disabled = false; b.textContent = "Enviar mensaje →"; }
 });
