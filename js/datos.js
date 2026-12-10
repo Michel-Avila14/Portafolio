@@ -1,7 +1,3 @@
-/* =========================================================
-   Proyectos del portafolio. Para agregar uno, copia un bloque
-   y cambia sus datos. "id" se usa en proyecto.html?id=...
-   ========================================================= */
 const PROYECTOS = [
   {
     id: "inventarios",
