@@ -1,13 +1,10 @@
-/* =========================================================
-   Portafolio Michel Avila — estilos propios sobre Bootstrap 5
-   Paleta y tipografía definidas en el wireframe (Actividad 2)
-   ========================================================= */
+
 :root {
-  --ma-ink: #1f2328;        /* texto principal */
-  --ma-ink-2: #57606a;      /* texto secundario */
-  --ma-line: #d0d7de;       /* bordes */
-  --ma-soft: #f6f8fa;       /* fondos de sección alterna */
-  --ma-accent: #2f5bea;     /* color de acento: lo interactivo */
+  --ma-ink: #1f2328;       
+  --ma-ink-2: #57606a;    
+  --ma-line: #d0d7de;     
+  --ma-soft: #f6f8fa;      
+  --ma-accent: #2f5bea;   
   --ma-accent-dark: #1f44c4;
   --ma-accent-soft: #e8eefe;
   --ma-bg: #ffffff;
